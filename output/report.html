@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Catalog Scraper — sample output</title>
+  <style>
+    :root {
+      --ink: #102033;
+      --muted: #5b6b7c;
+      --line: #d7dee6;
+      --bg: #f3f6f9;
+      --paper: #ffffff;
+      --navy: #0f2c4c;
+      --teal: #1f7a6c;
+      --gold: #c9a227;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font: 15px/1.5 "Liberation Sans", "Nimbus Sans", "Helvetica Neue", Arial, sans-serif; }
+    .page { max-width: 1520px; margin: 0 auto; padding: 28px 32px 40px; }
+    header.hero {
+      background: var(--navy); color: #fff; border-radius: 16px; padding: 28px 32px 24px;
+      display: grid; grid-template-columns: 1.4fr auto; gap: 24px; align-items: end;
+    }
+    .eyebrow { letter-spacing: 0.12em; text-transform: uppercase; font-size: 11px;
+      color: #9ec9c2; margin: 0 0 8px; }
+    h1 { font-size: 32px; line-height: 1.15; margin: 0 0 8px; font-weight: 650; }
+    .sub { margin: 0; color: #d5dde6; max-width: 46rem; }
+    .stats { display: flex; gap: 18px; }
+    .stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; min-width: 120px; padding: 12px 16px; }
+    .stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+    .stat span { color: #b7c3cf; font-size: 12px; }
+    .layout { display: grid; grid-template-columns: 1.7fr 1fr; gap: 22px; margin-top: 22px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(16,32,51,0.04); overflow: hidden; }
+    .card h2 { margin: 0; font-size: 15px; padding: 14px 18px; border-bottom: 1px solid var(--line);
+      letter-spacing: 0.02em; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 14px; border-bottom: 1px solid var(--line);
+      vertical-align: top; }
+    th { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+      background: #f7f9fb; }
+    td { font-size: 13.5px; }
+    tr:last-child td { border-bottom: 0; }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stars { color: var(--gold); letter-spacing: 0.05em; white-space: nowrap; }
+    .more, .errors { margin: 0; padding: 12px 18px; color: var(--muted); font-size: 13px;
+      border-top: 1px solid var(--line); }
+    pre { margin: 0; padding: 16px 18px 20px; overflow: auto; max-height: 980px;
+      font: 12px/1.55 "Liberation Mono", "DejaVu Sans Mono", "Nimbus Mono", monospace;
+      background: #0d1b2a; color: #d6e0ea; }
+    .note { color: var(--muted); font-size: 13px; margin: 16px 2px 0; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Sample / demo project</p>
+        <h1>Book catalog scraper</h1>
+        <p class="sub">Live output from a Python scraper that paginates
+        <strong>books.toscrape.com</strong>, retries failed requests, and writes CSV and Excel.
+        This is a portfolio sample, not a client engagement.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>100</b><span>books scraped</span></div>
+        <div class="stat"><b>5</b><span>catalogue pages</span></div>
+        <div class="stat"><b>£34.56</b><span>average price</span></div>
+        <div class="stat"><b>2.9</b><span>average rating</span></div>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="card">
+        <h2>Scraped listings — generated 2026-11-23 23:13 EST in 1.6s</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Price</th>
+              <th>Rating</th>
+              <th>Availability</th>
+              <th>Page</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>A Light in the Attic</td><td class='num'>£51.77</td><td class='stars' title='3 of 5'>★★★☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Tipping the Velvet</td><td class='num'>£53.74</td><td class='stars' title='1 of 5'>★☆☆☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Soumission</td><td class='num'>£50.10</td><td class='stars' title='1 of 5'>★☆☆☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Sharp Objects</td><td class='num'>£47.82</td><td class='stars' title='4 of 5'>★★★★☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Sapiens: A Brief History of Humankind</td><td class='num'>£54.23</td><td class='stars' title='5 of 5'>★★★★★</td><td>In stock</td><td class='num'>1</td></tr><tr><td>The Requiem Red</td><td class='num'>£22.65</td><td class='stars' title='1 of 5'>★☆☆☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>The Dirty Little Secrets of Getting Your Dream Job</td><td class='num'>£33.34</td><td class='stars' title='4 of 5'>★★★★☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull</td><td class='num'>£17.93</td><td class='stars' title='3 of 5'>★★★☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics</td><td class='num'>£22.60</td><td class='stars' title='4 of 5'>★★★★☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>The Black Maria</td><td class='num'>£52.15</td><td class='stars' title='1 of 5'>★☆☆☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Starving Hearts (Triangular Trade Trilogy, #1)</td><td class='num'>£13.99</td><td class='stars' title='2 of 5'>★★☆☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Shakespeare&#x27;s Sonnets</td><td class='num'>£20.66</td><td class='stars' title='4 of 5'>★★★★☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Set Me Free</td><td class='num'>£17.46</td><td class='stars' title='5 of 5'>★★★★★</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Scott Pilgrim&#x27;s Precious Little Life (Scott Pilgrim #1)</td><td class='num'>£52.29</td><td class='stars' title='5 of 5'>★★★★★</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Rip it Up and Start Again</td><td class='num'>£35.02</td><td class='stars' title='5 of 5'>★★★★★</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991</td><td class='num'>£57.25</td><td class='stars' title='3 of 5'>★★★☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Olio</td><td class='num'>£23.88</td><td class='stars' title='1 of 5'>★☆☆☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Mesaerion: The Best Science Fiction Stories 1800-1849</td><td class='num'>£37.59</td><td class='stars' title='1 of 5'>★☆☆☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>Libertarianism for Beginners</td><td class='num'>£51.33</td><td class='stars' title='2 of 5'>★★☆☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>It&#x27;s Only the Himalayas</td><td class='num'>£45.17</td><td class='stars' title='2 of 5'>★★☆☆☆</td><td>In stock</td><td class='num'>1</td></tr><tr><td>In Her Wake</td><td class='num'>£12.84</td><td class='stars' title='1 of 5'>★☆☆☆☆</td><td>In stock</td><td class='num'>2</td></tr><tr><td>How Music Works</td><td class='num'>£37.32</td><td class='stars' title='2 of 5'>★★☆☆☆</td><td>In stock</td><td class='num'>2</td></tr>
+          </tbody>
+        </table>
+        <p class='more'>Showing 22 of 100 rows. The full dataset is in books.csv and books.xlsx.</p>
+        
+      </section>
+      <aside class="card">
+        <h2>scraper.py (excerpt)</h2>
+        <pre>#!/usr/bin/env python3
+&quot;&quot;&quot;Book catalog scraper — sample / demo project.
+
+Pulls book listings from https://books.toscrape.com, a public site
+built for practicing web scraping. Supports pagination, retries with
+backoff, and writes CSV, Excel, and a self-contained HTML report.
+
+This is a portfolio sample, not a client project.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from html import escape
+from pathlib import Path
+
+import requests
+from bs4 import BeautifulSoup
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
+
+BASE_URL = &quot;https://books.toscrape.com&quot;
+CATALOGUE_URL = f&quot;{BASE_URL}/catalogue/page-{{page}}.html&quot;
+RATING_MAP = {&quot;One&quot;: 1, &quot;Two&quot;: 2, &quot;Three&quot;: 3, &quot;Four&quot;: 4, &quot;Five&quot;: 5}
+
+HEADERS = {
+    &quot;User-Agent&quot;: (
+        &quot;JohnF-PortfolioScraper/1.0 (sample project; &quot;
+        &quot;+https://books.toscrape.com is a public practice site)&quot;
+    ),
+    &quot;Accept&quot;: &quot;text/html,application/xhtml+xml;q=0.9,*/*;q=0.8&quot;,
+    &quot;Accept-Language&quot;: &quot;en-US,en;q=0.9&quot;,
+}
+
+
+class FetchError(Exception):
+    &quot;&quot;&quot;Raised when a page cannot be fetched after retries.&quot;&quot;&quot;
+
+
+@retry(
+    reraise=True,
+    stop=stop_after_attempt(4),
+    wait=wait_exponential(multiplier=1, min=1, max=8),
+    retry=retry_if_exception_type((requests.RequestException, FetchError)),
+)
+def fetch_html(session: requests.Session, url: str, timeout: int = 20) -&gt; str:
+    &quot;&quot;&quot;GET a URL with retries. Raises FetchError on non-200 responses.&quot;&quot;&quot;
+    response = session.get(url, timeout=timeout)
+    # The practice site sends UTF-8 (£) but may be labelled Latin-1.
+    response.encoding = &quot;utf-8&quot;
+    if response.status_code == 404:
+        # 404 is a clean &quot;no more pages&quot; signal, not retried.
+        raise FileNotFoundError(url)
+    if response.status_code &gt;= 400:
+        raise FetchError(f&quot;HTTP {response.status_code} for {url}&quot;)
+    response.raise_for_status()
+    return response.text
+
+
+def parse_listing(html: str, page_number: int) -&gt; list[dict]:
+    &quot;&quot;&quot;Parse a catalogue listing page into row dictionaries.&quot;&quot;&quot;
+    soup = BeautifulSoup(html, &quot;lxml&quot;)
+    rows: list[dict] = []
+    for article in soup.select(&quot;article.product_pod&quot;):
+        anchor = article.select_one(&quot;h3 a&quot;)
+        title = (anchor.get(&quot;title&quot;) or anchor.get_text(strip=True) if anchor else &quot;&quot;).strip()
+        href = anchor.get(&quot;href&quot;, &quot;&quot;) if anchor else &quot;&quot;
+        product_url = requests.compat.urljoin(f&quot;{BASE_URL}/catalogue/&quot;, href)
+
+        price_el = article.select_one(&quot;p.price_color&quot;)
+        price_text = price_el.get_text(strip=True) if price_el else &quot;&quot;
+        price_match = re.search(r&quot;(\d+(?:\.\d+)?)&quot;, price_text.replace(&quot;,&quot;, &quot;&quot;))
+        price = float(price_match.group(1)) if price_match else None
+
+        rating_el = article.select_one(&quot;p.star-rating&quot;)
+        rating_word = &quot;&quot;
+        if rating_el:
+            classes = [c for c in rating_el.get(&quot;class&quot;, []) if c != &quot;star-rating&quot;]
+            rating_word = classes[0] if classes else &quot;&quot;
+        rating = RATING_MAP.get(rating_word)
+
+        avail_el = article.select_one(&quot;p.instock.availability&quot;)
+        availability = &quot; &quot;.join(avail_el.get_text().split()) if avail_el else &quot;&quot;
+
+        rows.append(
+            {
+                &quot;title&quot;: title,
+                &quot;price_gbp&quot;: price,
+                &quot;rating&quot;: rating,
+                &quot;rating_label&quot;: rating_word,
+                &quot;availability&quot;: availability,
+                &quot;product_url&quot;: product_url,
+                &quot;page&quot;: page_number,
+            }
+        )
+    return rows
+
+
+def scrape(max_pages: int, delay: float, out_dir: Path) -&gt; dict:
+    &quot;&quot;&quot;Scrape up to max_pages of the catalogue and write outputs.&quot;&quot;&quot;
+    out_dir.mkdir(parents=True, exist_ok=True)
+    session = requests.Session()
+    session.headers.update(HEADERS)
+
+    started = time.perf_counter()
+    books: list[dict] = []
+    pages_fetched = 0
+    errors: list[str] = []
+
+    for page in range(1, max_pages + 1):
+        url = CATALOGUE_URL.format(page=page)
+        try:
+            html = fetch_html(session, url)</pre>
+      </aside>
+    </div>
+    <p class="note">Source: books.toscrape.com, a public practice site. Full source is in scraper.py.</p>
+  </div>
+</body>
+</html>
